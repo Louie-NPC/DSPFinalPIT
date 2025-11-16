@@ -1,0 +1,190 @@
+\documentclass[aspectratio=1610, 9pt]{beamer}
+\usetheme{CambridgeUS}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\usecolortheme{seagull}
+
+\usepackage{
+	multicol, physics,
+	tikz, braket, mathtools, pgfplots, 
+	mathrsfs, xcolor, verbatim, scrextend, caption, 
+	empheq, esint, tkz-euclide, gnuplottex, array, graphicx, chemarrow,
+}
+\usepackage[backend=biber,style=numeric, citestyle=ieee]{biblatex}
+\addbibresource{biblio.bib}
+
+\renewcommand{\rightarrow}{\chemarrow}
+
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=1]{helvet}
+\usepackage[helvet]{sfmath}
+\usepackage[T1]{fontenc}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[f]{esvect}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=newest}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{patterns}
+
+%change this to your local directory
+\graphicspath{{/Users/djjupiter/Documents/Advanced Engineering Mathematics/LaTEX Files/graphics-template/}}
+
+
+\renewcommand{\ln}{\text{ln}}
+\renewcommand{\sin}{\text{sin}}
+\renewcommand{\cos}{\text{cos}}
+\renewcommand{\tan}{\text{tan}}
+\renewcommand{\sec}{\text{sec}}
+\renewcommand{\csc}{\text{csc}}
+\renewcommand{\cot}{\text{cot}}
+\renewcommand{\sinh}{\text{sinh}}
+\renewcommand{\cosh}{\text{cosh}}
+\renewcommand{\tanh}{\text{tanh}}
+\renewcommand{\sech}{\text{sech}}
+\renewcommand{\csch}{\text{csch}}
+\renewcommand{\coth}{\text{coth}}
+\renewcommand{\log}{\text{log}}
+
+\makeatletter
+\def\beamer@tableofcontents[#1]{%
+	\def\beamer@toc@cs{show}%
+	\def\beamer@toc@os{show}%
+	\def\beamer@toc@css{show}%
+	\def\beamer@toc@oss{show}%
+	\def\beamer@toc@ooss{show}%
+	\def\beamer@toc@csss{show}%
+	\def\beamer@toc@osss{show}%
+	\def\beamer@toc@oosss{show}%
+	\def\beamer@toc@ooosss{show}%
+	\beamer@showpartnumber=\c@part%
+	\beamer@pausesectionsfalse%
+	\beamer@pausesubsectionsfalse%
+	\def\beamer@tocsections{<*>}%
+	\setkeys{beamertoc}{firstsection=1}%
+	\setkeys{beamertoc}{#1}%
+	{\makeatletter%
+		\pause[0]%
+		\@input{\jobname.toc}%
+		\vfill}%
+}
+\makeatother
+
+\newcommand{\authorone}{Author 1}
+\newcommand{\authortwo}{Author 2}
+\newcommand{\authorthree}{Author 3}
+
+\title[Voice Spoofing Detection Through Multicepstral Feature Reduction]{\huge{\textbf{Voice Spoofing Detection\\ Through Extensive Analysis \\ of Multicepstral Feature Reduction}}}
+\subtitle{\textit{Digital Signal Processing}}
+\author[\authorone | \authortwo | \authorthree]{Author(s) Here}
+\institute[USTP-CdO]{University of Science and Technology of Southern Philippines}
+\newcommand{\instructor}{\textit{Lecturer}}
+
+%DO NOT use any other colors aside from the following:
+\definecolor{myNewColorA}{RGB}{0,0,0}%rightfootline
+\definecolor{myNewColorB}{RGB}{27,23,82}%{5,0,70}%centerfootline
+\definecolor{myNewColorC}{RGB}{85,0,5}%{0,0,100}%lefrfootline
+\definecolor{myNewColorD}{RGB}{0,100,0}
+\definecolor{DarkBlue}{HTML}{040C34}
+\definecolor{tealblue}{rgb}{0.21, 0.46, 0.53}
+\definecolor{yaleblue}{rgb}{0.06, 0.3, 0.57}
+\definecolor{vermilion}{rgb}{0.89, 0.26, 0.2}
+\definecolor{tractorred}{rgb}{0.99, 0.05, 0.21}
+\colorlet{myblue}{cyan!100!black}
+
+\setbeamercolor*{palette primary}{bg=myNewColorA, fg = white}%rightfooter
+\setbeamercolor*{palette secondary}{bg=myNewColorB, fg = white}%middlefooter
+\setbeamercolor*{palette tertiary}{bg=myNewColorC, fg = white}%leftfooter
+\setbeamercolor*{palette quaternary}{bg=myNewColorD, fg = green}
+
+\setbeamercolor{title}{fg=yaleblue, bg=, }
+\setbeamercolor{subtitle}{fg=vermilion, bg=}
+\definecolor{sectionframe}{RGB}{216,228,229}
+
+\setbeamertemplate{endpage}{%
+	\begin{frame}[plain]
+		\setbeamertemplate{footline}{} 
+		\hskip.65in\includegraphics[width=.6in,height=.7in]{USTP Logo Light}\\[.15in]
+		\begin{addmargin}[.65in]{0cm}
+			\textcolor{myNewColorB}{\Huge{\inserttitle}}
+		\end{addmargin}
+		\hskip.65in\textcolor{tractorred}{\Large{\insertsubtitle}}\\[.25in]
+		\hskip.65in\textcolor{myNewColorB}{\Large{\insertauthor}}\\
+		\hskip.65in\textcolor{myNewColorB}{BSCpE, \insertshortinstitute}
+	\end{frame}
+}
+\AtEndDocument{\usebeamertemplate{endpage}}
+
+
+\makeatletter
+\setbeamertemplate{footline}%{infolines theme}
+{
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.2\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+			\usebeamerfont{author in head/foot}\insertshortauthor\expandafter\beamer@ifempty\expandafter{\beamer@shortinstitute}{}{%~~(\insertshortinstitute)
+			}
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.35\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+			\usebeamerfont{title in head/foot}\insertshorttitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.45\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+			\usebeamerfont{date in head/foot}\insertinstitute{}%\hspace*{2em}
+	\end{beamercolorbox}}%
+	\vskip0pt%
+}
+\makeatother
+
+
+\makeatletter
+\addtobeamertemplate{footline}{%
+	\color{darkred}% to color the progressbar
+	\hspace*{-\beamer@leftmargin}%
+	\rule{\beamer@leftmargin}{2pt}%
+	\rlap{\rule{\dimexpr
+			\dimexpr(\beamer@rightmargin+\textwidth)
+			*\beamer@startpageofframe/\beamer@endpageofdocument\relax
+		}{1pt}}
+	% next 'empty' line is mandatory!
+	
+	\vspace{0\baselineskip}
+	{}
+}
+
+
+
+\begin{document}
+	\begin{frame}[plain]
+		\maketitle
+	\end{frame}
+	
+	\begin{frame}{Introduction}
+		content here...
+	\end{frame}
+	
+	\begin{frame}{Literature Review}
+		content here...
+		\cite{Benjamin1967}, \cite{bogoya2024}, \cite{bogoya2024fast}
+	\end{frame}
+	
+	\begin{frame}{Methodology}
+		content here...
+	\end{frame}
+	
+	\begin{frame}{Results and Discussion}
+		content here...
+	\end{frame}
+	
+	\begin{frame}{Conclusion}
+		content here...
+	\end{frame}
+	
+	\begin{frame}[t,allowframebreaks]
+		\frametitle{References}
+		\nocite{*}
+		\printbibliography
+	\end{frame}
+	
+	
+	
+\end{document}
